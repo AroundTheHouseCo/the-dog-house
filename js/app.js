@@ -1419,6 +1419,13 @@ function renderAll(){
 
 // ===== App shell: home screen · in-home presentation · training center =====
 
+// Demo sign-in (Cockpit's "Demo (sample data)" access level, for screen
+// recordings — Jack, 2026-11-29): training courses, quizzes and the
+// presentations only. Cockpit refuses everything else for it; this just keeps
+// those screens out of sight so a recording never lands on an error.
+const appIsDemo = () => { const id = (typeof rvIdentity === "function") ? rvIdentity() : null; return !!(id && id.appRole === "demo"); };
+const APP_DEMO_HIDDEN_VIEWS = ["quote", "raven", "cert", "content"];
+
 function renderHome(){
   const el = document.getElementById("homeScreen");
   el.innerHTML = `
@@ -1435,6 +1442,14 @@ function renderHome(){
       </div>
       <button class="qb-btn-primary home-signin-btn" id="homeGoSignin" type="button">${(typeof LUCIDE !== "undefined" && LUCIDE.logIn) || ""}<span>Sign in</span></button>
     </div>` : ""}
+    ${appIsDemo() ? `
+    <div class="home-signin home-demo" id="homeDemo">
+      <div class="home-signin-text">
+        <div class="home-signin-title">Demo · sample data</div>
+        <div class="home-signin-sub">Courses, quizzes and presentations only.</div>
+      </div>
+      <button class="qb-btn-secondary home-signin-btn" id="homeDemoSignOut" type="button"><span>Sign out</span></button>
+    </div>` : ""}
     <div class="home-cards">
       <div class="home-card" id="homeGoPresent">
         <div class="home-card-icon">${AICON.play}</div>
@@ -1446,6 +1461,7 @@ function renderHome(){
         <div class="home-card-name">Training Center</div>
         <div class="home-card-sub">Coaches, scripts and tools for reps</div>
       </div>
+      ${appIsDemo() ? "" : `
       <div class="home-card secondary" id="homeGoQuote">
         <div class="home-card-icon">${AICON.calculator}</div>
         <div class="home-card-name">Quote Builder</div>
@@ -1455,7 +1471,7 @@ function renderHome(){
         <div class="home-card-icon">${AICON.mic}</div>
         <div class="home-card-name">Start Appointment</div>
         <div class="home-card-sub">Find the job & record the visit</div>
-      </div>
+      </div>`}
       ${(typeof caCanManage === "function" && caCanManage()) ? `
       <div class="home-card secondary" id="homeGoContent">
         <div class="home-card-icon">${AICON.pencil}</div>
@@ -1466,8 +1482,9 @@ function renderHome(){
   `;
   document.getElementById("homeGoPresent").onclick = ()=>{ appView = "presentations"; renderApp(); };
   document.getElementById("homeGoCenter").onclick = ()=>{ appView = "coaches"; renderApp(); };
-  document.getElementById("homeGoQuote").onclick = ()=>{ appView = "quote"; renderApp(); };
-  document.getElementById("homeGoRaven").onclick = ()=>{ appView = "raven"; renderApp(); };
+  const gq = document.getElementById("homeGoQuote"); if(gq) gq.onclick = ()=>{ appView = "quote"; renderApp(); };
+  const gr = document.getElementById("homeGoRaven"); if(gr) gr.onclick = ()=>{ appView = "raven"; renderApp(); };
+  const ds = document.getElementById("homeDemoSignOut"); if(ds && typeof rvSignOut === "function") ds.onclick = ()=>{ rvSignOut(); };
   const gc = document.getElementById("homeGoContent"); if(gc) gc.onclick = ()=>{ appView = "content"; renderApp(); };
   // Sign in from Home (Jack, 2026-11-27): opens the RAVN sign-in screen and,
   // once signed in, comes back Home instead of leaving you on job search.
@@ -1503,13 +1520,13 @@ function renderPicker(){
             <div class="center-card-sub">Lessons and quizzes. Your progress follows you.</div>
           </div>
         </div>
-        <div class="center-card cp-entry" id="tcGoCert">
+        ${appIsDemo() ? "" : `<div class="center-card cp-entry" id="tcGoCert">
           <div class="center-card-icon">${(typeof LUCIDE !== "undefined" && LUCIDE.award) || AICON.book}</div>
           <div>
             <div class="center-card-name">Certification</div>
             <div class="center-card-sub">First 90 Days: your progress on each product.</div>
           </div>
-        </div>`}
+        </div>`}`}
       ${PRODUCTS.map(p=>`
         <div class="center-card product${p.ready?"":" soon"}" data-key="${p.key}">
           <div class="center-card-icon">${(typeof AICON !== "undefined" && AICON[p.key]) || p.icon}</div>
@@ -1552,7 +1569,7 @@ function renderCenter(){
       {key:"recap",    icon:AICON.clipboard, name:"Pre-Demo Recap", sub:"At the table, before slide 1"},
       {key:"dodont",   icon:AICON.target, name:"Do & Don't", sub:"Every call · The Four Sales"},
       {key:"faq",      icon:AICON.chat, name:"FAQs & Objections", sub:"Verbatim responses, any slide any time"},
-      {key:"close",    icon:AICON.tag, name:"Pricing & Close", sub:"The pricing moment, spoken over the estimate"},
+      ...(appIsDemo() ? [] : [{key:"close", icon:AICON.tag, name:"Pricing & Close", sub:"The pricing moment, spoken over the estimate"}]),
       // Training v2 views (js/training-coach.js) — only offered when the
       // JSON content file covers this product and has loaded.
       ...((typeof tcvHubCards === "function") ? tcvHubCards() : [])
@@ -1765,6 +1782,8 @@ function goHome(){
 }
 
 function renderApp(){
+  // A demo sign-in never lands on recording, pricing, certification or content.
+  if (appIsDemo() && APP_DEMO_HIDDEN_VIEWS.indexOf(appView) >= 0) appView = "home";
   const showDeck = appView==="present" || appView==="training-deck";
   // Full-bleed edge-to-edge layout, deck views only (see css "FULL-BLEED
   // DECK LAYOUT"). Gated on appView, so both product decks get it and the
