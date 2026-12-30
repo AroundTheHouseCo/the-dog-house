@@ -54,6 +54,34 @@ const DECK = {
       script:"Here's a couple of photos of our local projects. This is one we installed in Falcon — probably one of the windiest areas around here.\n\nThis homeowner had the exact same issue — direct west sun, heat, and wind.\n\n👉 Tie to their problem: \"Very similar to the problems you all are dealing with.\"\n\nAnd here's a look from the inside looking out. You'll notice it still gives you your view — there's color, there's openness. It provides privacy and sun control, but you don't feel boxed in.\n\nTap any photo to expand it full-screen if they want a closer look.",
       talkingPoints:["Always tie the photo to their specific situation","Reference their wind exposure or sun direction","This is proof, not a gallery","Tap a photo to expand — good for showing detail up close"],
       coach:"If their deck faces west, point that out. If they mentioned wind, reference it. Photos are placeholders — real resolution coming."
+    },
+    // ── Seasonal pair + HOA (Matt and Jack, Dec 17 and Dec 22, 2026; script
+    // "Sunesta Awning Script.md" 2026-12-29). `season` shows a slide to
+    // customers October through March only; the training deck always has it.
+    // Not on the slides on purpose, because the script still tags them
+    // (verify): lead time in weeks, the cost increases, "3 out of 4
+    // neighborhoods", and "never had an HOA turn one down".
+    {
+      id:"winter", type:"herosplit", image: IMAGES.seasonWinter, season:"winter",
+      title:"Who Buys an Awning When the Deck Looks Like This?",
+      subtext:"Fair question. We hear it every winter. Snow on the deck is actually the best time to plan it."
+    },
+    {
+      id:"coming", type:"herosplit", image: IMAGES.seasonSummer, season:"winter",
+      title:"Look What's Coming",
+      subtext:"Your awning is custom made: design, HOA approval if you need it, manufacturing, then installation. Start now and it's ready when you want it, ahead of the spring rush."
+    },
+    {
+      id:"hoa", type:"productcards",
+      eyebrow:"Before we build",
+      title:"Do You Have an HOA?",
+      paragraph:"Either way, we've got you covered.",
+      rows:[
+        {photo: IMAGES.hoaNo, label:"No HOA", sublabel:"High five! That makes this easy.",
+         detail:"High five! That makes this easy. Pick your fabric and frame color and we're ready to go."},
+        {photo: IMAGES.hoaYes, label:"Yes, we have one", sublabel:"No problem. We'll put the paperwork together for you.",
+         detail:"Most just want to approve the fabric and hardware colors before we install. We'll put the packet together for you: color samples, product specs, whatever they ask for. And we won't install until you have their approval."}
+      ]
     }
   ],
   "STORY OF SUNESTA": [
@@ -77,11 +105,11 @@ const DECK = {
       rows:[
         {icon:IMAGES.badgeMiamiDade, label:"Miami-Dade County Approved", sublabel:"Tested to 98 mph before arm failure. Hurricane-zone rated.", detail:"Sunesta is the first retractable awning manufacturer to exceed Miami-Dade's strict standards (NOA #24-0401.03). Arms tested to 98 mph before failure."},
         {icon:IMAGES.badgeSkinCancer, label:"Skin Cancer Foundation", sublabel:"UV blockage tested & approved, with their seal of recommendation", detail:"The fabric's UV blockage is tested and approved by The Skin Cancer Foundation. It carries their seal of recommendation for effective sun protection. At Colorado elevation, where UV exposure runs significantly higher than people expect, that matters."},
-        {icon:null, label:"Around The House Home Solutions", sublabel:"4.9 ★★★★★ · 200+ local reviews", link:"https://share.google/00IDfj15biWj76ERJ"},
-        {icon:IMAGES.award, label:"Award-Winning Team", sublabel:"National Dealer of the Year 2025 · 4x Customer Satisfaction", detail:"Sunesta's National Dealer of the Year for 2025, recognized as the #1 awning/shade dealer in the western United States. Plus a four-time Gutter Helmet Customer Satisfaction award winner, including the last two years running. Because we're able to achieve higher volume, we get a high-quality product at a more affordable price."},
+        {icon:null, label:"Around The House Home Solutions", sublabel:"4.9 ★★★★★ · 280+ local reviews", link:"https://share.google/00IDfj15biWj76ERJ"},
+        {icon:IMAGES.award, label:"Award-Winning Team", sublabel:"National Dealer of the Year 2025 · 4x Customer Satisfaction", detail:"Sunesta's National Dealer of the Year for 2025, recognized as the #1 awning/shade dealer in the western United States. Plus a four-time Gutter Helmet Customer Satisfaction award winner, including the last two years running. Because we install so many Sunestas, we get better pricing from the manufacturer, and that helps us put a flagship awning on your home."},
         {icon:IMAGES.badgeBBB, label:"Better Business Bureau", sublabel:"Zero unresolved complaints in our company history", detail:"A+ rated and accredited. It doesn't mean we're perfect, but we have zero unresolved complaints in our company history. What that really means is when something comes up, we take care of it."}
       ],
-      script:"Our awning systems are Miami-Dade County approved — they've been tested in hurricane conditions, and the arms held up to about 98 mph winds before failure.\n\n👉 Use THEIR home as the example: \"Your home is in Falcon — one of the most wind-prone areas in the Springs\" or \"You mentioned the wind can rip through the back porch.\"\n\nWhile we don't deal with hurricanes in southern Colorado, we certainly get hit with some major winds. The good news is we install a wind sensor on our motorized awnings as a standard feature — your awning closes automatically if the wind picks up. I'll cover that again in a bit.\n\nSKIN CANCER FOUNDATION — technical fact first, then the emotional angle: \"The fabric's UV blockage is actually tested and approved by The Skin Cancer Foundation — it carries their seal of recommendation for effective sun protection. And that matters out here — you either need sunscreen… or shade. Especially in Colorado, where the sun can be absolutely brutal and relentless, and at our altitude the UV exposure is significantly higher. Super important to stay protected.\"\n\nGOOGLE REVIEWS: \"Here locally, we've also got over 200 five-star reviews. Our reputation is important to us, so we've worked hard to communicate well and create happy customers.\"\n\nAWARDS — delivered so they smile: \"We're a 4x Customer Satisfaction award winner — two years in a row — with Gutter Helmet. In an industry like home remodeling that's pretty notorious for complaints, it's pretty cool that we're winning awards. And as I mentioned, in 2025 Sunesta named us their National Dealer of the Year — we're really proud of the relationship we've built with them. Because we're able to achieve higher volume, we get a high-quality product at a more affordable price.\"\n\nBBB — last on purpose: \"It doesn't mean we're perfect, but we have zero unresolved complaints in our company history.\"\n\n👉 If they push on it: \"What that really means is when something comes up, we take care of it.\"",
+      script:"Our awning systems are Miami-Dade County approved — they've been tested in hurricane conditions, and the arms held up to about 98 mph winds before failure.\n\n👉 Use THEIR home as the example: \"Your home is in Falcon — one of the most wind-prone areas in the Springs\" or \"You mentioned the wind can rip through the back porch.\"\n\nWhile we don't deal with hurricanes in southern Colorado, we certainly get hit with some major winds. The good news is we install a wind sensor on our motorized awnings as a standard feature — your awning closes automatically if the wind picks up. I'll cover that again in a bit.\n\nSKIN CANCER FOUNDATION — technical fact first, then the emotional angle: \"The fabric's UV blockage is actually tested and approved by The Skin Cancer Foundation — it carries their seal of recommendation for effective sun protection. And that matters out here — you either need sunscreen… or shade. Especially in Colorado, where the sun can be absolutely brutal and relentless, and at our altitude the UV exposure is significantly higher. Super important to stay protected.\"\n\nGOOGLE REVIEWS: \"Here locally, we've also got over 200 five-star reviews. Our reputation is important to us, so we've worked hard to communicate well and create happy customers.\"\n\nAWARDS — delivered so they smile: \"We're a 4x Customer Satisfaction award winner — two years in a row — with Gutter Helmet. In an industry like home remodeling that's pretty notorious for complaints, it's pretty cool that we're winning awards. And as I mentioned, in 2025 Sunesta named us their National Dealer of the Year — we're really proud of the relationship we've built with them. Because we install so many Sunestas, we get better pricing from the manufacturer, and that helps us put a flagship awning on your home.\"\n\nBBB — last on purpose: \"It doesn't mean we're perfect, but we have zero unresolved complaints in our company history.\"\n\n👉 If they push on it: \"What that really means is when something comes up, we take care of it.\"",
       talkingPoints:["Badge order is deliberate: Miami-Dade → Skin Cancer → Google → Awards → BBB last","Localize the wind point: THEIR neighborhood, their own words","Wind sensor comes STANDARD on motorized units — tease it here","SCF: technical fact first, then the altitude/health angle","Awards: 4x Customer Satisfaction + DoY callback + 'higher volume → more affordable price'","BBB verbatim: zero unresolved complaints · if pushed: 'when something comes up, we take care of it'","Tap any badge for detail — Google row opens real reviews"],
       coach:"Stack credibility fast and keep moving. BBB sits last deliberately — Matt: it 'always felt very disruptive' up front. Each badge shows its proof line on the slide; tap for fuller detail; the Google row links out to the live review page."
     },
@@ -259,6 +287,28 @@ const DECK = {
       }
     },
     {
+      // Matt's request, 2026-12-30: "like the awning example slide layout ...
+      // but a feature version of it." Each tile opens its photos side by side.
+      // Still to come from Matt: adjustable pitch (low pitch vs 3/12, same
+      // awning) and a Smart Case video.
+      id:"closeups", type:"photogrid",
+      title:"See the Difference Up Close",
+      photos:[
+        {src:IMAGES.featSmartCaseWhite, caption:"Smart Case vs. Open Roller",
+         compare:[{src:IMAGES.featOpenRoller, caption:"Open roller", note:"The fabric stays out in the weather, even when it's closed."},
+                  {src:IMAGES.featSmartCaseWhite, caption:"Smart Case", good:true, note:"Fully encloses the fabric when it's closed. Standard on the Sunesta."}]},
+        {src:IMAGES.featHood, caption:"Smart Case vs. Hood",
+         compare:[{src:IMAGES.featHood, caption:"Hood", note:"Covers the top. The fabric is still open underneath."},
+                  {src:IMAGES.featSmartCaseBrown, caption:"Smart Case", good:true, note:"Fully encloses the fabric when it's closed."}]},
+        {src:IMAGES.featWindClose, caption:"Wind Sensor",
+         compare:[{src:IMAGES.featWindClose, caption:"Up close", note:"The sensor mounts right on the arm."},
+                  {src:IMAGES.featWindWide, caption:"On the awning", note:"If the wind picks up, it brings the awning in by itself."}]},
+        {src:IMAGES.featDropInside, caption:"Drop Screen",
+         compare:[{src:IMAGES.featGlareBefore, caption:"Low sun, no screen", note:"Late afternoon sun comes in under any awning."},
+                  {src:IMAGES.featGlareAfter, caption:"Screen down", good:true, note:"The glare drops and you can still see out."}]}
+      ]
+    },
+    {
       id:"fabrics", type:"splittext", image: IMAGES.fabricSwatches,
       docViewer:{title:"Sunesta Fabric Collection", tapLabel:"Tap to browse the fabric book",
         pages:["images/fabric-pages/page-01.jpg","images/fabric-pages/page-02.jpg","images/fabric-pages/page-03.jpg","images/fabric-pages/page-04.jpg","images/fabric-pages/page-05.jpg","images/fabric-pages/page-06.jpg","images/fabric-pages/page-07.jpg","images/fabric-pages/page-08.jpg","images/fabric-pages/z-frame-colors.jpg","images/fabric-pages/z-smartdrop-colors.jpg"]},
@@ -313,9 +363,11 @@ const DECK = {
       ]
     },
     {
-      id:"led", type:"herosplit", image: IMAGES.ledAwningArms,
+      // Dimmer (Jack, 2026-12-30): Matt's lights-off / lights-on photos of the
+      // same deck, faded into each other by a wall dimmer the customer can slide.
+      id:"led", type:"dimmer", imageOff: IMAGES.ledOff, imageOn: IMAGES.ledOn,
       title:"LED Lighting: Enjoy the Space After Dark",
-      subtext:"Our most popular add-on. Dimmable, and runs on the same remote as the awning. Choose under-arm task lighting or top-mounted underglow, the crowd favorite.",
+      subtext:"Our most popular add-on. Dimmable, on the same remote as the awning. Under the arms for working light, or on top for an underglow.",
       script:"This is actually our most popular add-on — LED lighting.\n\nIt completely changes the space at night — soft ambiance for dinner on the patio, or full brightness for an evening gathering. It's all dimmable, and it's the same remote that's already in your hand for the awning.\n\nWe can place the lights under the arms for functional task lighting, or on top of the arms for an underglow effect — that's our more popular option. It's integrated into the awning, not a clip-on afterthought. They can be added later too, but it typically costs a little more because it requires a return trip.\n\nThe number of customers who add this and then tell us 'I can't imagine not having it' — it's most of them. Just something to consider.\n\nAnd one more thing — with all of our awnings, we include a free one-year service. Let me show you what that covers.\n\n[Transition] \"Well, thanks for your time on that. Any questions about anything? Our company, products, me — anything at all?\"",
       talkingPoints:["Most popular add-on — lifestyle close","Under-arm = task light · top-of-arm = underglow (most popular)","Dimmable, one remote with the awning","Add-later possible but costs more (return trip) — rep guidance","Segue: free one-year service → next slide","End with the open question — company, products, me, anything"],
       coach:"Paint the evening picture — dinner, a glass of wine, the game. Real photo now — a lit patio at night under the awning arms."

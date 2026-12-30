@@ -24,6 +24,20 @@ function setProduct(key){
   // via onTrainingContentReady() once it settles.
   if (typeof tcEnsureProductContent === "function") tcEnsureProductContent(key);
 }
+// Slides marked season:"winter" are for October–March appointments (the script's
+// "Fall and winter appointments"). Customers only see them in those months; the
+// training deck always shows them so reps can practice year round. Called every
+// time a deck opens, never at load, so a month change needs no app restart.
+function inWinterSeason(d){ const m = (d || new Date()).getMonth(); return m >= 9 || m <= 2; }
+function bindDeckForView(){
+  const hide = appView === "present" && !inWinterSeason();
+  PDECK = {};
+  for(const t of Object.keys(PROD.deck)) PDECK[t] = PROD.deck[t].filter(s => !(hide && s.season === "winter"));
+  tabs = Object.keys(PDECK);
+  FLAT_SLIDES = tabs.flatMap(t => PDECK[t]);
+  if(!PDECK[activeTab]) activeTab = tabs[0];
+  if(activeIndex >= PDECK[activeTab].length) activeIndex = 0;
+}
 function globalSlideNumber(){
   return FLAT_SLIDES.indexOf(currentSlide()) + 1;
 }
@@ -414,7 +428,15 @@ function renderSlide(){
     if(lightboxIndex!==null){
       const lb = document.createElement("div");
       lb.className="lightbox";
-      lb.innerHTML = `<button class="dismiss-btn on-dark lightbox-close">${AICON.close} Close</button><img src="${photos[lightboxIndex].src}">`;
+      // A photo with compare:[{src,caption,note,good}] opens those side by side
+      // (Sunesta's feature close-ups) instead of the single enlarged photo.
+      const cmp = photos[lightboxIndex].compare;
+      if(cmp) lb.classList.add("lightbox-compare");
+      lb.innerHTML = `<button class="dismiss-btn on-dark lightbox-close">${AICON.close} Close</button>` + (cmp
+        ? `<h3 class="lbc-title">${photos[lightboxIndex].caption}</h3><div class="lbc-row">${cmp.map(c=>`
+            <figure class="lbc-item${c.good?" good":""}"><img src="${c.src}" alt="${c.caption}">
+              <figcaption><b>${c.caption}</b>${c.note?`<span>${c.note}</span>`:""}</figcaption></figure>`).join("")}</div>`
+        : `<img src="${photos[lightboxIndex].src}">`);
       lb.onclick=(e)=>{ e.stopPropagation(); if(e.target===lb){ lightboxIndex=null; renderSlide(); } };
       lb.querySelector(".lightbox-close").onclick=(e)=>{ e.stopPropagation(); lightboxIndex=null; renderSlide(); };
       area.appendChild(lb);
@@ -590,7 +612,7 @@ function renderSlide(){
         <h2>${s.title}</h2>
         ${s.paragraph?`<p>${s.paragraph}</p>`:""}
       </div>
-      <div class="products-cards${s.rows.length===4?" grid-2x2":""}">${cardsHTML}</div>
+      <div class="products-cards${s.rows.length===4?" grid-2x2":s.rows.length===2?" two-up":""}">${cardsHTML}</div>
     `;
     area.appendChild(panel);
     panel.querySelectorAll(".pcard").forEach(el=>{
@@ -829,7 +851,7 @@ function renderSlide(){
 
   if(s.type==="herosplit"){
     const panel = document.createElement("div");
-    panel.className="hero-panel";
+    panel.className="hero-panel"+(s.season?" hero-stack":"");
     panel.innerHTML = `
       <div class="hero-content">
         <div class="hero-photo"><img src="${s.image}"${s.imageRotate?` style="transform:rotate(${s.imageRotate}deg) scale(${s.imageScale||1.06})"`:""}><div class="hero-fade"></div></div>
@@ -841,6 +863,81 @@ function renderSlide(){
       ${footerBannerHTML("")}
     `;
     area.appendChild(panel);
+    addNavZones(area);
+  }
+
+  // LED slide: two aligned photos of the same deck (lights off / lights on) and
+  // a wall dimmer that fades one into the other. The dimmer is its own pointer
+  // slider, not <input type=range>: a vertical range input is unreliable on the
+  // older iPads. It stops touch/click from bubbling so a drag never swipes the
+  // deck, and sits above the nav zones (z 8) so the rest of the slide still
+  // taps to advance.
+  if(s.type==="dimmer"){
+    const panel = document.createElement("div");
+    panel.className="hero-panel dimmer-panel";
+    panel.innerHTML = `
+      <div class="hero-content">
+        <div class="hero-photo dim-photo">
+          <img src="${s.imageOff}" alt="Awning at dusk, lights off">
+          <img class="dim-on" src="${s.imageOn}" alt="" style="opacity:0">
+          <div class="hero-fade"></div>
+        </div>
+        <div class="hero-text">
+          <h2>${s.title}</h2>
+          ${s.subtext?`<div class="hero-subtext">${s.subtext}</div>`:""}
+          <div class="dim-wall">
+            <div class="dim-plate">
+              <div class="dim-slider" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Light dimmer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="dim-slot"><div class="dim-fill"></div></div>
+                <div class="dim-knob"></div>
+              </div>
+            </div>
+            <div class="dim-side">
+              <div class="dim-pct">Off</div>
+              <button type="button" class="dim-toggle">Lights on</button>
+              <div class="dim-hint">Slide up to turn on the lights</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      ${footerBannerHTML("")}
+    `;
+    area.appendChild(panel);
+    const on = panel.querySelector(".dim-on"), sl = panel.querySelector(".dim-slider");
+    const knob = panel.querySelector(".dim-knob"), fill = panel.querySelector(".dim-fill");
+    const pct = panel.querySelector(".dim-pct"), btn = panel.querySelector(".dim-toggle"), hint = panel.querySelector(".dim-hint");
+    let level = 0, raf = 0;
+    const set = (v)=>{
+      level = Math.max(0, Math.min(100, v));
+      on.style.opacity = level/100;
+      knob.style.bottom = `calc(${level/100} * (100% - 34px))`;
+      fill.style.height = level+"%";
+      const n = Math.round(level);
+      pct.textContent = n ? n+"%" : "Off";
+      btn.textContent = n ? "Lights off" : "Lights on";
+      sl.setAttribute("aria-valuenow", n);
+      sl.setAttribute("aria-valuetext", n ? n+"% brightness" : "Off");
+      if(n) hint.classList.add("hidden");
+    };
+    const glide = (to)=>{ // button press: fade like a real dimmer
+      cancelAnimationFrame(raf);
+      const from = level, t0 = performance.now(), ms = 700;
+      const step = (t)=>{ const k = Math.max(0, Math.min(1,(t-t0)/ms)); set(from+(to-from)*k); if(k<1) raf = requestAnimationFrame(step); };
+      raf = requestAnimationFrame(step);
+    };
+    const fromY = (y)=>{ const r = sl.getBoundingClientRect(); set(100*(r.bottom-17-y)/(r.height-34)); };
+    let drag = false;
+    sl.addEventListener("pointerdown",(e)=>{ drag = true; cancelAnimationFrame(raf); try{ sl.setPointerCapture(e.pointerId); }catch(err){ /* synthetic event */ } fromY(e.clientY); });
+    sl.addEventListener("pointermove",(e)=>{ if(drag) fromY(e.clientY); });
+    ["pointerup","pointercancel"].forEach(ev=> sl.addEventListener(ev,()=>{ drag = false; }));
+    sl.addEventListener("keydown",(e)=>{
+      const d = {ArrowUp:10,ArrowRight:10,ArrowDown:-10,ArrowLeft:-10}[e.key];
+      if(d){ e.preventDefault(); e.stopPropagation(); set(level+d); }
+    });
+    btn.onclick = ()=> glide(level >= 1 ? 0 : 100);
+    const wall = panel.querySelector(".dim-wall");
+    ["mousedown","touchstart","touchmove","touchend","click"].forEach(ev=> wall.addEventListener(ev,(e)=>e.stopPropagation(),{passive:true}));
+    set(0);
     addNavZones(area);
   }
 
@@ -1832,6 +1929,7 @@ function renderApp(){
   if(appView==="cert" && typeof renderCert==="function") renderCert();
   if(showDeck){
     mode = appView==="training-deck" ? "rehearse" : "present";
+    bindDeckForView();
     renderAll();
   }
 }

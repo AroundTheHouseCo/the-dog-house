@@ -67,6 +67,11 @@ popup photos), reasonsgrid (`columns:1` variant), productcards (photo cards; `nu
 `popPhoto` popovers, `eyebrow`, auto-`dense` grid when >3 rows), models (spec popups +
 3-model compare + competitor chart), videoscrub (frame-sequence scrubber), processsteps
 (icon timeline), warrantyrecap (tiles + interactive triangle + service strip).
+Also: `dimmer` (LED slide: `imageOff`/`imageOn` must be an aligned pair of the same
+scene, faded by a wall dimmer) and `photogrid` photos with `compare:[{src,caption,note,good}]`
+(opens the photos side by side; Sunesta "See the Difference Up Close").
+`season:"winter"` on any slide shows it to customers October through March only; the
+training deck always has it (`bindDeckForView()` in app.js).
 **New-type bar:** only add a type when every existing one demonstrably fails.
 
 ## The z-index / stacking-context trap (has bitten repeatedly)
