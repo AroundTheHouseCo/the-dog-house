@@ -58,9 +58,9 @@ const DECK = {
     // ── Seasonal pair + HOA (Matt and Jack, Dec 17 and Dec 22, 2026; script
     // "Sunesta Awning Script.md" 2026-12-29). `season` shows a slide to
     // customers October through March only; the training deck always has it.
-    // Not on the slides on purpose, because the script still tags them
-    // (verify): lead time in weeks, the cost increases, "3 out of 4
-    // neighborhoods", and "never had an HOA turn one down".
+    // Jack confirmed the HOA lines and lead time on 2026-12-30 (5 to 7 weeks;
+    // it also lives in company-settings.json, change both). Still off the
+    // slides, not confirmed: the material and labor cost increases.
     {
       id:"winter", type:"herosplit", image: IMAGES.seasonWinter, season:"winter",
       title:"Who Buys an Awning When the Deck Looks Like This?",
@@ -69,7 +69,7 @@ const DECK = {
     {
       id:"coming", type:"herosplit", image: IMAGES.seasonSummer, season:"winter",
       title:"Look What's Coming",
-      subtext:"Your awning is custom made: design, HOA approval if you need it, manufacturing, then installation. Start now and it's ready when you want it, ahead of the spring rush."
+      subtext:"Your awning is custom made, and right now we're about 5 to 7 weeks out. Start now and it's ready when you want it, ahead of the spring rush."
     },
     {
       id:"hoa", type:"productcards",
@@ -80,7 +80,7 @@ const DECK = {
         {photo: IMAGES.hoaNo, label:"No HOA", sublabel:"High five! That makes this easy.",
          detail:"High five! That makes this easy. Pick your fabric and frame color and we're ready to go."},
         {photo: IMAGES.hoaYes, label:"Yes, we have one", sublabel:"No problem. We'll put the paperwork together for you.",
-         detail:"Most just want to approve the fabric and hardware colors before we install. We'll put the packet together for you: color samples, product specs, whatever they ask for. And we won't install until you have their approval."}
+         detail:"Most just want to approve the fabric and hardware colors before we install. We'll put the packet together for you: color samples, product specs, whatever they ask for. And we won't install until you have their approval. If they turn it down in writing, your deposit is fully refundable. It's in our contract."}
       ]
     }
   ],
@@ -368,7 +368,7 @@ const DECK = {
       id:"led", type:"dimmer", imageOff: IMAGES.ledOff, imageOn: IMAGES.ledOn,
       title:"LED Lighting: Enjoy the Space After Dark",
       subtext:"Our most popular add-on. Dimmable, on the same remote as the awning. Under the arms for working light, or on top for an underglow.",
-      script:"This is actually our most popular add-on — LED lighting.\n\nIt completely changes the space at night — soft ambiance for dinner on the patio, or full brightness for an evening gathering. It's all dimmable, and it's the same remote that's already in your hand for the awning.\n\nWe can place the lights under the arms for functional task lighting, or on top of the arms for an underglow effect — that's our more popular option. It's integrated into the awning, not a clip-on afterthought. They can be added later too, but it typically costs a little more because it requires a return trip.\n\nThe number of customers who add this and then tell us 'I can't imagine not having it' — it's most of them. Just something to consider.\n\nAnd one more thing — with all of our awnings, we include a free one-year service. Let me show you what that covers.\n\n[Transition] \"Well, thanks for your time on that. Any questions about anything? Our company, products, me — anything at all?\"",
+      script:"This is actually our most popular add-on — LED lighting.\n\nIt completely changes the space at night — soft ambiance for dinner on the patio, or full brightness for an evening gathering. It's all dimmable, and it's the same remote that's already in your hand for the awning.\n\nWe can place the lights under the arms for functional task lighting, or on top of the arms for an underglow effect — that's our more popular option. They can be added later too, but it typically costs a little more because it requires a return trip.\n\nThe number of customers who add this and then tell us 'I can't imagine not having it' — it's most of them. Just something to consider.\n\nAnd one more thing — with all of our awnings, we include a free one-year service. Let me show you what that covers.\n\n[Transition] \"Well, thanks for your time on that. Any questions about anything? Our company, products, me — anything at all?\"",
       talkingPoints:["Most popular add-on — lifestyle close","Under-arm = task light · top-of-arm = underglow (most popular)","Dimmable, one remote with the awning","Add-later possible but costs more (return trip) — rep guidance","Segue: free one-year service → next slide","End with the open question — company, products, me, anything"],
       coach:"Paint the evening picture — dinner, a glass of wine, the game. Real photo now — a lit patio at night under the awning arms."
     },
