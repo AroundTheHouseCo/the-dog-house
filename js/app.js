@@ -308,6 +308,23 @@ function screenSVG(c1="#1b5e3f", c2="#2e7d4f"){
   </svg>`;
 }
 
+// --- Short local clips (feature close-ups) ---
+// Silent, looping, saved with the offline copy. The file is read whole and
+// handed to the player as a blob: iPads ask for video in byte ranges, and the
+// offline copy in sw.js answers with the whole file, which Safari won't play.
+const clipUrls = {};
+function playClip(v){
+  const src = v.dataset.src;
+  v.muted = true;
+  const start = (url)=>{ v.src = url; const p = v.play(); if(p) p.catch(()=>{}); };
+  if(clipUrls[src]) start(clipUrls[src]);
+  else fetch(src).then(r=>{ if(!r.ok) throw new Error(r.status); return r.blob(); })
+    .then(b=>start(clipUrls[src] = URL.createObjectURL(new Blob([b],{type:"video/mp4"}))))
+    .catch(()=>start(src));
+  // Tap to pause or play. Also the way in when Low Power Mode blocks autoplay.
+  v.onclick = (e)=>{ e.stopPropagation(); if(v.paused) v.play().catch(()=>{}); else v.pause(); };
+}
+
 // --- YouTube segment loop (intro videoloop slide) ---
 // Streams a [start,end] window of the ATH YouTube video, muted, looping.
 // If the IFrame API can't load (no internet at the appointment), nothing is
@@ -410,14 +427,18 @@ function renderSlide(){
     // one row of three rather than a 2x2 with a hole, and 7-8 go four wide so
     // eight lands as a clean 4x2 instead of a 3x3 missing its last two cells.
     // The counts already in use are unchanged -- 4 stays 2x2, 6 stays 3x2.
-    const gridCols = photos.length > 6 ? 4 : (photos.length === 3 || photos.length > 4) ? 3 : 2;
-    const gridRows = Math.ceil(photos.length / gridCols);
+    // A `tall` photo takes two rows, so it counts as two cells.
+    const cells = photos.length + photos.filter(p=>p.tall).length;
+    const gridCols = cells > 6 ? 4 : (cells === 3 || cells > 4) ? 3 : 2;
+    const gridRows = Math.ceil(cells / gridCols);
+    if(cells > photos.length) grid.classList.add("has-tall");
     grid.style.gridTemplateColumns = `repeat(${gridCols},1fr)`;
     grid.style.gridTemplateRows = `repeat(${gridRows},1fr)`;
     photos.forEach((p,i)=>{
       const cell = document.createElement("div");
-      cell.className="photogrid-cell";
-      cell.innerHTML = `<img src="${p.src}"><div class="expand-ring"></div>${
+      cell.className="photogrid-cell"+(p.tall?" tall":"");
+      const plays = p.compare && p.compare.some(c=>c.video);
+      cell.innerHTML = `<img src="${p.src}"><div class="expand-ring"></div>${plays?`<div class="pg-play" aria-hidden="true"></div>`:""}${
         p.caption?`<div class="photogrid-caption">${p.caption}</div>`:""}`;
       cell.onclick=(e)=>{ e.stopPropagation(); lightboxIndex=i; renderSlide(); };
       grid.appendChild(cell);
@@ -434,12 +455,15 @@ function renderSlide(){
       if(cmp) lb.classList.add("lightbox-compare");
       lb.innerHTML = `<button class="dismiss-btn on-dark lightbox-close">${AICON.close} Close</button>` + (cmp
         ? `<h3 class="lbc-title">${photos[lightboxIndex].caption}</h3><div class="lbc-row">${cmp.map(c=>`
-            <figure class="lbc-item${c.good?" good":""}"><img src="${c.src}" alt="${c.caption}">
+            <figure class="lbc-item${c.good?" good":""}">${c.video
+              ? `<video class="lbc-video" data-src="${c.video}" poster="${c.src}" muted loop autoplay playsinline aria-label="${c.caption}"></video>`
+              : `<img src="${c.src}" alt="${c.caption}">`}
               <figcaption><b>${c.caption}</b>${c.note?`<span>${c.note}</span>`:""}</figcaption></figure>`).join("")}</div>`
         : `<img src="${photos[lightboxIndex].src}">`);
       lb.onclick=(e)=>{ e.stopPropagation(); if(e.target===lb){ lightboxIndex=null; renderSlide(); } };
       lb.querySelector(".lightbox-close").onclick=(e)=>{ e.stopPropagation(); lightboxIndex=null; renderSlide(); };
       area.appendChild(lb);
+      lb.querySelectorAll("video[data-src]").forEach(playClip);
     }
   }
 

@@ -121,6 +121,10 @@ const IMAGES = {
   // each other pixel for pixel — swap them only as a matched pair.
   featOpenRoller: "images/features/open-roller.jpg",
   featHood: "images/features/hood.jpg",
+  featOpeningVideo: "images/features/awning-opening.mp4",
+  featOpeningPoster: "images/features/awning-opening.jpg",
+  featClosingVideo: "images/features/smartcase-closing.mp4",
+  featClosingPoster: "images/features/smartcase-closing.jpg",
   featSmartCaseWhite: "images/features/smartcase-white.jpg",
   featSmartCaseBrown: "images/features/smartcase-brown.jpg",
   featWindClose: "images/features/wind-sensor-close.jpg",

@@ -289,11 +289,14 @@ const DECK = {
     {
       // Matt's request, 2026-12-30: "like the awning example slide layout ...
       // but a feature version of it." Each tile opens its photos side by side.
-      // Still to come from Matt: adjustable pitch (low pitch vs 3/12, same
-      // awning) and a Smart Case video.
+      // The first tile plays Jack's two clips (2026-12-30), silent and looping.
+      // Still to come from Matt: adjustable pitch (low pitch vs 3/12, same awning).
       id:"closeups", type:"photogrid",
       title:"See the Difference Up Close",
       photos:[
+        {src:IMAGES.featOpeningPoster, caption:"Watch It Open & Close", tall:true,
+         compare:[{src:IMAGES.featOpeningPoster, video:IMAGES.featOpeningVideo, caption:"Going out", note:"One button on the remote and the awning heads out."},
+                  {src:IMAGES.featClosingPoster, video:IMAGES.featClosingVideo, caption:"Smart Case closing", good:true, note:"The front closes up against the case, with the fabric tucked inside."}]},
         {src:IMAGES.featSmartCaseWhite, caption:"Smart Case vs. Open Roller",
          compare:[{src:IMAGES.featOpenRoller, caption:"Open roller", note:"The fabric stays out in the weather, even when it's closed."},
                   {src:IMAGES.featSmartCaseWhite, caption:"Smart Case", good:true, note:"Fully encloses the fabric when it's closed. Standard on the Sunesta."}]},
