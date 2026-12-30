@@ -107,6 +107,29 @@ const IMAGES = {
   // Reference Map region tiles. CC-BY stock landscapes (attribution in
   // js/reference-map.js next to REGION_PHOTO) — generic regional scenery,
   // not ATH project photos.
+  // Seasonal pair (Oct–Mar appointments): the SAME deck in winter and in summer.
+  // Drawn scenes, not ATH job photos. To use a real snowy-deck photo instead,
+  // drop it in images/season/ and point the key at it.
+  seasonWinter: "images/season/sunesta-winter.svg",
+  seasonSummer: "images/season/sunesta-summer.svg",
+  ezSeasonWinter: "images/season/eclipse-winter.svg",
+  ezSeasonSummer: "images/season/eclipse-summer.svg",
+  hoaNo: "images/season/hoa-no.svg",
+  hoaYes: "images/season/hoa-yes.svg",
+  // Feature close-ups (Matt Allison, 2026-12-30). Real ATH installs, resized
+  // with location data stripped. ledOff/ledOn are the same deck, aligned to
+  // each other pixel for pixel — swap them only as a matched pair.
+  featOpenRoller: "images/features/open-roller.jpg",
+  featHood: "images/features/hood.jpg",
+  featSmartCaseWhite: "images/features/smartcase-white.jpg",
+  featSmartCaseBrown: "images/features/smartcase-brown.jpg",
+  featWindClose: "images/features/wind-sensor-close.jpg",
+  featWindWide: "images/features/wind-sensor-wide.jpg",
+  featGlareBefore: "images/features/glare-before.jpg",
+  featGlareAfter: "images/features/glare-after.jpg",
+  featDropInside: "images/features/dropscreen-inside.jpg",
+  ledOff: "images/features/led-off.jpg",
+  ledOn: "images/features/led-on.jpg",
   regionPikesPeak: "images/regions/pikes-peak.jpg",
   regionSouthernCo: "images/regions/southern-colorado.jpg",
   regionDenverMetro: "images/regions/denver-metro.jpg",

@@ -28,7 +28,7 @@
 // the SW serving you stale files while testing a change locally. The fetch
 // handler below is cache-first with {ignoreSearch:true}, so `?bust=` params do
 // NOT defeat it. See README "The service worker will serve you stale files".
-const TIER1_VERSION = "2026-11-27.4";
+const TIER1_VERSION = "2026-12-30.1";
 const TIER2_VERSION = "2026-07-20.1";
 const TIER1_CACHE = `doghouse-tier1-${TIER1_VERSION}`;
 const TIER2_CACHE = `doghouse-tier2-${TIER2_VERSION}`;
@@ -171,6 +171,24 @@ const TIER1_URLS = [
   "images/sensor-wind.jpg",
   "images/led-awning-arms.jpg",
   "images/fabric-swatches.svg",
+  // Seasonal, HOA, feature close-up and LED dimmer slides (2026-12-30)
+  "images/features/dropscreen-inside.jpg",
+  "images/features/glare-after.jpg",
+  "images/features/glare-before.jpg",
+  "images/features/hood.jpg",
+  "images/features/led-off.jpg",
+  "images/features/led-on.jpg",
+  "images/features/open-roller.jpg",
+  "images/features/smartcase-brown.jpg",
+  "images/features/smartcase-white.jpg",
+  "images/features/wind-sensor-close.jpg",
+  "images/features/wind-sensor-wide.jpg",
+  "images/season/eclipse-summer.svg",
+  "images/season/eclipse-winter.svg",
+  "images/season/hoa-no.svg",
+  "images/season/hoa-yes.svg",
+  "images/season/sunesta-summer.svg",
+  "images/season/sunesta-winter.svg",
   "images/service-badge.svg",
   "images/prod-gutter.svg",
   "images/prod-screen.svg",
@@ -704,13 +722,26 @@ async function syncPricingTier(token){
   }
 }
 
+// One-time reset of the saved pricing (Dec 2026). Before the fetch handler
+// skipped Cockpit calls, a page asking for one catalog could be handed another
+// one's saved copy (ignoreSearch), and the Quote Builder then saved it under
+// the wrong product. Dropping the pricing copy once makes the next online open
+// refill every catalog straight from Cockpit. The marker cache stops it
+// running again on later updates.
+const PRICING_RESET_MARKER = "doghouse-pricing-reset-2026-12-15";
+async function resetPricingOnce(){
+  if (await caches.has(PRICING_RESET_MARKER)) return;
+  await caches.delete(PRICING_CACHE);
+  await caches.open(PRICING_RESET_MARKER);
+}
+
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys()
+    resetPricingOnce().catch(() => {}).then(() => caches.keys())
       .then((names) => Promise.all(
         // doghouse-training-v1 is the signed-in training copy (js/training-content.js);
         // it is wiped on sign-out by the page, never by an app update.
-        names.filter((n) => n !== TIER1_CACHE && n !== TIER2_CACHE && n !== PRICING_CACHE && n !== "doghouse-training-v1").map((n) => caches.delete(n))
+        names.filter((n) => n !== TIER1_CACHE && n !== TIER2_CACHE && n !== PRICING_CACHE && n !== PRICING_RESET_MARKER && n !== "doghouse-training-v1").map((n) => caches.delete(n))
       ))
       .then(() => self.clients.claim())
       .then(() => cacheTier2InBackground())
@@ -737,13 +768,21 @@ self.addEventListener("message", (event) => {
 // query string on an otherwise-precached URL still hits the cache instead
 // of falling through to the network. Anything not precached — the YouTube
 // iframe, any future addition outside both tiers — falls through to the
-// network and is intentionally not cached.
+// network and is intentionally not cached. Requests to another site (Cockpit)
+// are not handled here at all; see the first lines of the handler.
 //
 // Navigation requests (app launch / reload) get an extra fallback to the
 // cached shell if nothing matches even with ignoreSearch, so relaunching
 // with an unfamiliar URL never hard-fails offline.
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  // Calls to Cockpit (another site) are never answered from here. The pages
+  // keep their own offline copies of training, pricing and the map and read
+  // them straight from the Cache API when the network fails. Answering them
+  // here with {ignoreSearch:true} matched e.g. refdoc?key=eclipse to the saved
+  // refdoc?key=sunesta (the query string is the only difference), so Eclipse
+  // training never loaded and its FAQ page was blank (Dec 2026).
+  if (new URL(event.request.url).origin !== self.location.origin) return;
   event.respondWith(
     caches.match(event.request, {ignoreSearch: true}).then((cached) => {
       if (cached) return cached;
