@@ -163,8 +163,9 @@ const ECLIPSE_DECK = {
   },
   // ── Seasonal pair + HOA (Dec 17 and Dec 22, 2026 meetings; script
   // "Eclipse E-Zip Screen Script.md" 2026-12-29). `season` = customers see it
-  // October through March only. Left off on purpose until verified for
-  // screens: lead time in weeks, cost increases, "3 out of 4 neighborhoods".
+  // October through March only. Jack confirmed the HOA lines and the 6 to 8
+  // week lead time on 2026-12-30 (it also lives in company-settings.json,
+  // change both). Not confirmed, so left off: the cost increases.
   {
     id:"ez-winter", type:"herosplit", image: IMAGES.ezSeasonWinter, season:"winter",
     title:"Who Buys Outdoor Screens When the Deck Looks Like This?",
@@ -173,7 +174,7 @@ const ECLIPSE_DECK = {
   {
     id:"ez-coming", type:"herosplit", image: IMAGES.ezSeasonSummer, season:"winter",
     title:"Look What's Coming",
-    subtext:"Your screens are custom made to your exact openings: design, HOA approval if you need it, manufacturing, then installation. Start now and they're ready when you want them, ahead of the spring rush."
+    subtext:"Your screens are custom made to your exact openings, and right now we're about 6 to 8 weeks out. Start now and they're ready when you want them, ahead of the spring rush."
   },
   {
     id:"ez-hoa", type:"productcards",
@@ -184,7 +185,7 @@ const ECLIPSE_DECK = {
       {photo: IMAGES.hoaNo, label:"No HOA", sublabel:"High five! That makes this easy.",
        detail:"High five! That makes this easy. Pick your fabric and frame color and we're ready to go."},
       {photo: IMAGES.hoaYes, label:"Yes, we have one", sublabel:"No problem. We'll put the paperwork together for you.",
-       detail:"Most just want to approve the fabric and hardware colors before we install. We'll put the packet together for you: color samples, product specs, whatever they ask for. And we won't install until you have their approval."}
+       detail:"Most just want to approve the fabric and hardware colors before we install. We'll put the packet together for you: color samples, product specs, whatever they ask for. And we won't install until you have their approval. If they turn it down in writing, your deposit is fully refundable. It's in our contract."}
     ]
   },
   {
