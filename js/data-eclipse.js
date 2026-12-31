@@ -161,6 +161,33 @@ const ECLIPSE_DECK = {
     photos:[ IMAGES.ezMonUp, IMAGES.ezMonDown, IMAGES.ezThreePorch, IMAGES.ezNight,
              IMAGES.ezSunroom, IMAGES.ezWithAwning, IMAGES.ezArchedDeck, IMAGES.ezPartWayUp ]
   },
+  // ── Seasonal pair + HOA (Dec 17 and Dec 22, 2026 meetings; script
+  // "Eclipse E-Zip Screen Script.md" 2026-12-29). `season` = customers see it
+  // October through March only. Jack confirmed the HOA lines and the 6 to 8
+  // week lead time on 2026-12-30 (it also lives in company-settings.json,
+  // change both). Not confirmed, so left off: the cost increases.
+  {
+    id:"ez-winter", type:"herosplit", image: IMAGES.ezSeasonWinter, season:"winter",
+    title:"Who Buys Outdoor Screens When the Deck Looks Like This?",
+    subtext:"Fair question. We hear it every winter. Snow on the deck is actually the best time to plan it."
+  },
+  {
+    id:"ez-coming", type:"herosplit", image: IMAGES.ezSeasonSummer, season:"winter",
+    title:"Look What's Coming",
+    subtext:"Your screens are custom made to your exact openings, and right now we're about 6 to 8 weeks out. Start now and they're ready when you want them, ahead of the spring rush."
+  },
+  {
+    id:"ez-hoa", type:"productcards",
+    eyebrow:"Before we build",
+    title:"Do You Have an HOA?",
+    paragraph:"Either way, we've got you covered.",
+    rows:[
+      {photo: IMAGES.hoaNo, label:"No HOA", sublabel:"High five! That makes this easy.",
+       detail:"High five! That makes this easy. Pick your fabric and frame color and we're ready to go."},
+      {photo: IMAGES.hoaYes, label:"Yes, we have one", sublabel:"No problem. We'll put the paperwork together for you.",
+       detail:"Most just want to approve the fabric and hardware colors before we install. We'll put the packet together for you: color samples, product specs, whatever they ask for. And we won't install until you have their approval. If they turn it down in writing, your deposit is fully refundable. It's in our contract."}
+    ]
+  },
   {
     // oi06 RE-RESOLVED 2026-08-10 (Jack): back to type:"refmap", same
     // data/reference-map.json Sunesta uses -- no Eclipse-specific pins needed.
@@ -418,9 +445,9 @@ const ECLIPSE_DECK = {
         // strong as ours. Here its one non-check falls on exactly the point the
         // rep is making.
         {label:"Right-sized for Front Range weather", cells:[{s:"check",t:"Built for our wind and sun"},{s:"x",t:"Fails in real wind"},{s:"x",t:"Solves a different problem"},{s:"warn",t:"Engineered for coastal storms"}]},
-        {label:"Investment", cells:[{s:"check",t:"A fraction of a glass room"},{s:"check",t:"Low, but short-lived"},{s:"x",t:"$50,000+"},{s:"x",t:"$20,000+"}]}
+        {label:"Investment", cells:[{s:"check",t:"A fraction of a glass room"},{s:"check",t:"Low, but short-lived"},{s:"x",t:"$60,000+"},{s:"x",t:"$20,000+"}]}
       ],
-      footer:"Glass sunrooms commonly run $50,000 and up and trap heat by design. Generic roll-downs without a zipper track flap in the wind and fail. Hurricane-rated systems are excellent engineering for coastal storm zones, and overkill on the Front Range. Always ask what's actually behind the price."
+      footer:"Glass sunrooms commonly run $60,000 and up and trap heat by design. Generic roll-downs without a zipper track flap in the wind and fail. Hurricane-rated systems are excellent engineering for coastal storm zones, and overkill on the Front Range. Always ask what's actually behind the price."
     }
   },
   {

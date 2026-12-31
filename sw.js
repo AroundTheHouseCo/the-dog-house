@@ -28,7 +28,7 @@
 // the SW serving you stale files while testing a change locally. The fetch
 // handler below is cache-first with {ignoreSearch:true}, so `?bust=` params do
 // NOT defeat it. See README "The service worker will serve you stale files".
-const TIER1_VERSION = "2026-11-29.1";
+const TIER1_VERSION = "2026-12-30.3";
 const TIER2_VERSION = "2026-07-20.1";
 const TIER1_CACHE = `doghouse-tier1-${TIER1_VERSION}`;
 const TIER2_CACHE = `doghouse-tier2-${TIER2_VERSION}`;
@@ -171,6 +171,28 @@ const TIER1_URLS = [
   "images/sensor-wind.jpg",
   "images/led-awning-arms.jpg",
   "images/fabric-swatches.svg",
+  // Seasonal, HOA, feature close-up and LED dimmer slides (2026-12-30)
+  "images/features/awning-opening.jpg",
+  "images/features/awning-opening.mp4",
+  "images/features/dropscreen-inside.jpg",
+  "images/features/glare-after.jpg",
+  "images/features/glare-before.jpg",
+  "images/features/hood.jpg",
+  "images/features/led-off.jpg",
+  "images/features/led-on.jpg",
+  "images/features/open-roller.jpg",
+  "images/features/smartcase-brown.jpg",
+  "images/features/smartcase-closing.jpg",
+  "images/features/smartcase-closing.mp4",
+  "images/features/smartcase-white.jpg",
+  "images/features/wind-sensor-close.jpg",
+  "images/features/wind-sensor-wide.jpg",
+  "images/season/eclipse-summer.svg",
+  "images/season/eclipse-winter.svg",
+  "images/season/hoa-no.svg",
+  "images/season/hoa-yes.svg",
+  "images/season/sunesta-summer.svg",
+  "images/season/sunesta-winter.svg",
   "images/service-badge.svg",
   "images/prod-gutter.svg",
   "images/prod-screen.svg",

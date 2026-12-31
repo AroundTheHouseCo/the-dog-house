@@ -2757,3 +2757,88 @@
   .cp-res.right{border-color:#c8e6c9;}
   .cp-res.wrong{border-color:#f5c6c0;}
   .cp-expl{margin-top:6px;background:#f6f4ee;border-radius:8px;padding:8px 10px;font-size:15px;color:#4d4d4d;}
+
+  /* ── Feature close-ups: side-by-side compare inside the photogrid lightbox ── */
+  .lightbox.lightbox-compare{flex-direction:column;gap:14px;padding:22px 26px;}
+  .lbc-title{color:#fff;margin:0;font-size:28px;line-height:1.2;align-self:flex-start;padding-right:130px;}
+  .lbc-row{flex:1;min-height:0;width:100%;display:flex;gap:16px;}
+  .lbc-item{flex:1 1 0;min-width:0;margin:0;display:flex;flex-direction:column;background:#fff;border-radius:12px;overflow:hidden;}
+  .lightbox .lbc-item img{flex:1;min-height:0;width:100%;object-fit:cover;border-radius:0;box-shadow:none;display:block;}
+  .lbc-video{flex:1;min-height:0;width:100%;object-fit:cover;display:block;background:#1d1d1f;cursor:pointer;}
+  .photogrid-cell.tall{grid-row:span 2;}
+  .pg-play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;
+    background:var(--orange);box-shadow:0 6px 22px rgba(0,0,0,.45);pointer-events:none;}
+  .pg-play::after{content:"";position:absolute;left:30px;top:23px;border-style:solid;border-width:15px 0 15px 24px;
+    border-color:transparent transparent transparent #3a3a3c;}
+  @media(max-width:600px){
+    .photogrid-grid.has-tall{grid-template-columns:repeat(2,1fr)!important;grid-template-rows:repeat(3,1fr)!important;}
+    .photogrid-cell.tall{grid-row:auto;grid-column:span 2;}
+    .pg-play{transform:scale(.75);}
+  }
+  .lbc-item figcaption{flex:0 0 auto;padding:12px 16px 14px;color:var(--charcoal);border-top:5px solid #cfc8b8;}
+  .lbc-item.good figcaption{border-top-color:var(--green);}
+  .lbc-item figcaption b{display:block;font-size:22px;line-height:1.2;}
+  .lbc-item.good figcaption b{color:var(--green);}
+  .lbc-item figcaption span{display:block;font-size:18px;line-height:1.35;margin-top:4px;min-height:2.7em;}
+  @media(max-width:600px){
+    .lightbox.lightbox-compare{padding:16px 12px;}
+    .lbc-title{font-size:20px;padding-right:110px;}
+    .lbc-row{flex-direction:column;gap:10px;}
+    .lbc-item figcaption{padding:8px 12px 10px;}
+    .lbc-item figcaption b{font-size:18px;}
+    .lbc-item figcaption span{font-size:16px;min-height:0;}
+  }
+
+  /* ── LED wall dimmer ── (see type "dimmer" in js/app.js) */
+  .dim-photo img{position:absolute;inset:0;}
+  .dim-wall{position:relative;z-index:8;display:flex;align-items:center;gap:20px;margin-top:24px;cursor:default;}
+  .dim-plate{flex:0 0 auto;padding:16px 22px;border-radius:12px;
+    background:linear-gradient(160deg,#fdfcf9,#e6e1d5);box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.8);}
+  .dim-slider{position:relative;width:56px;height:clamp(120px,23vh,230px);touch-action:none;cursor:grab;border-radius:10px;
+    -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;}
+  .dim-slider:active{cursor:grabbing;}
+  .dim-slider:focus-visible{outline:3px solid var(--orange);outline-offset:4px;}
+  .dim-slot{position:absolute;left:50%;top:12px;bottom:12px;width:12px;margin-left:-6px;border-radius:6px;background:#3a3a3c;overflow:hidden;}
+  .dim-fill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,#f9a11b,#ffe9a8);}
+  .dim-knob{position:absolute;left:0;right:0;bottom:0;height:34px;border-radius:8px;
+    background:linear-gradient(180deg,#fff,#d9d4c8);box-shadow:0 3px 8px rgba(0,0,0,.4),inset 0 0 0 1px #c9c3b4;}
+  .dim-knob::after{content:"";position:absolute;left:12px;right:12px;top:50%;height:3px;margin-top:-1px;border-radius:2px;background:#9d978a;}
+  .dim-side{min-width:0;}
+  .dim-pct{font-size:34px;font-weight:900;color:#fff;line-height:1;font-variant-numeric:tabular-nums;}
+  .dim-toggle{margin-top:14px;min-height:48px;padding:10px 18px;border:0;border-radius:12px;background:#F9A11B;color:#3A3A3C;
+    font-size:18px;font-weight:800;cursor:pointer;white-space:nowrap;}
+  .dim-hint{margin-top:12px;font-size:16px;line-height:1.35;color:#c9e6d3;}
+  .dim-hint.hidden{visibility:hidden;}
+  @media(max-width:860px){
+    .dimmer-panel .hero-content{flex-direction:column;}
+    .dimmer-panel .hero-photo{flex:1 1 50%;}
+    .dimmer-panel .hero-fade{display:none;}
+    .dimmer-panel .hero-text{flex:0 0 auto;padding:16px 18px;}
+    .dimmer-panel .hero-text h2{margin-bottom:8px;}
+    .dimmer-panel .dim-wall{margin-top:14px;}
+    .dimmer-panel .dim-slider{height:130px;}
+    .dimmer-panel .dim-plate{padding:10px 16px;}
+  }
+
+  /* Two-card slides (the HOA question): two wide cards, stacked on a phone. */
+  .products-cards.two-up{grid-template-columns:repeat(2,minmax(0,1fr));}
+  /* Seasonal hero slides stack on a phone so the whole deck stays in view. */
+  @media(max-width:600px){
+    .products-cards.two-up{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));}
+    .hero-stack .hero-content{flex-direction:column;}
+    .hero-stack .hero-photo{flex:1 1 55%;}
+    .hero-stack .hero-fade{display:none;}
+    .hero-stack .hero-text{flex:0 0 auto;padding:20px 18px;}
+  }
+  @media(orientation:portrait) and (min-width:601px){ .products-cards.two-up .pcard{max-height:430px;} }
+  /* Training deck: the coaching panel takes a third of the width, so the LED
+     slide stacks (photo over dimmer) the same way it does on a narrow screen. */
+  .stage.rehearsal .dimmer-panel .hero-content{flex-direction:column;}
+  .stage.rehearsal .dimmer-panel .hero-photo{flex:1 1 45%;}
+  .stage.rehearsal .dimmer-panel .hero-fade{display:none;}
+  .stage.rehearsal .dimmer-panel .hero-text{flex:0 0 auto;padding:14px 20px;}
+  .stage.rehearsal .dimmer-panel .hero-text h2{font-size:24px;margin-bottom:8px;}
+  .stage.rehearsal .dimmer-panel .hero-subtext{font-size:17px;}
+  .stage.rehearsal .dimmer-panel .dim-wall{margin-top:12px;}
+  .stage.rehearsal .dimmer-panel .dim-slider{height:110px;}
+  .stage.rehearsal .dimmer-panel .dim-plate{padding:8px 16px;}
